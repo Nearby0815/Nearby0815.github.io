@@ -97,8 +97,8 @@
         }
 
         function day (){
-            let td = new Date();
-            let perc = Math.round((td%(1000*60*60*24))/(1000*60*60*24)*1000000)/10000;
+            let td = new Date() ;
+            let perc = Math.round(((td%(1000*60*60*24))/(1000*60*60*24)+1/24)*1000000)/10000;
             dayPercText.textContent = perc + "%"
 
             const circle = document.getElementById("c3");
