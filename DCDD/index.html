@@ -20,7 +20,7 @@
     <div class="card">
         <input type="date" id="d1">
         <input type="date" id="d2">
-        <div id="dateDif" class = "dif"></div>
+        <div id="dateDif" class="dif"></div>
     </div>
     <div class="circle" id="weekCircle">
         <svg viewBox="0 0 120 120">
@@ -37,15 +37,15 @@
         Abtreten
         <input type="date" id="dEnd">
         <input type="time" id="tEnd">
-        <div id="wk" class = "dif"></div>
+        <div id="wk" class="dif"></div>
 
     </div>
-     <div class = "circle" id="dayCircle">
+    <div class="circle" id="dayCircle">
         <svg viewBox="0 0 120 120">
             <circle class="bg" cx="60" cy="60" r="50"></circle>
-            <circle class="fg" id = "c3" cx="60" cy="60" r="50"></circle>
+            <circle class="fg" id="c3" cx="60" cy="60" r="50"></circle>
         </svg>
-        <div class = "percText" id="dayPercText">0%</div>
+        <div class="percText" id="dayPercText">0%</div>
     </div>
 
 
@@ -93,12 +93,12 @@
 
             circle.style.strokeDashoffset = offset;
 
-            
+
         }
 
-        function day (){
-            let td = new Date() ;
-            let perc = Math.round(((td%(1000*60*60*24))/(1000*60*60*24)+1/24)*1000000)/10000;
+        function day() {
+            let td = new Date();
+            let perc = Math.round(((td % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60 * 24) + 1 / 24) * 1000000) / 10000;
             dayPercText.textContent = perc + "%"
 
             const circle = document.getElementById("c3");
@@ -153,11 +153,11 @@
             var start = new Date("2026-11-01T00:00:00"); //decreased by one + two to simplify math
             var mili = cur - start;
             var days = mili / 3600000 / 24;
-            var weeks = Math.ceil((days - 2) / 7);
+            var weeks = Math.ceil((days - 1) / 7);
             var perc = days / 172 * 100;
-            var sold = (days-1) * 7.5;
-            var eo = (days-1) * 69;
-            o.textContent = "Tag " + Math.ceil(days) + "/172     |    " + reduce(Math.ceil(days), 172) + "   |   Woche " + weeks + "   |   Sold: " + format('' + Math.round(sold * 100) / 100) + " CHF  |   EO: " + format('' + Math.round(eo * 100) / 100) + " CHF   |    Sekunden: " + format("" + Math.ceil(mili / 1000));
+            var sold = (days - 1) * 7.5;
+            var eo = (days - 1) * 69;
+            o.textContent = "Tag " + Math.ceil(days) + "/172 (" + (Math.ceil(days) - 172) + ")    |    " + reduce(Math.ceil(days), 172) + "   |   Woche " + weeks + " (" + (weeks - 25) + ")   |   Sold: " + format('' + Math.round(sold * 100) / 100) + " CHF  |   EO: " + format('' + Math.round(eo * 100) / 100) + " CHF   |    Sekunden: " + format("" + Math.ceil(mili / 1000));
             document.getElementById("percentText").textContent = Math.round(perc * 10000) / 10000 + "%"
             updateCircle(perc)
             week();
