@@ -1,7 +1,11 @@
 const fileInput = document.getElementById("fileInput");
+const canvas = document.getElementById("drawing");
 const preview = document.getElementById("preview");
-const canvas = document.getElementById("canvas");
+preview.id = "preview"
 const gc = canvas.getContext("2d");
+var targetImageData, drawingImageData;
+var w, h;
+
 
 var mouseOnCanvas = false;
 var mouseDown = false;
@@ -13,9 +17,29 @@ var drawing = false;
 
 const img = new Image();
 img.src = "Trump.jpg"
-preview.src = "Trump.jpg";
-canvas.width = img.width;
-canvas.height = img.height
+img.onload = () => {
+
+    const ctx = preview.getContext("2d");
+
+    preview.width = 100;
+    preview.height = 100 * img.height / img.width;
+
+    ctx.drawImage(img, 0, 0, preview.width, preview.height);
+
+
+    canvas.width = preview.width;
+    canvas.height = preview.height;
+
+    w = preview.width;
+    h = preview.height;
+
+    targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
+
+
+    main();
+};
+
+
 
 canvas.onmouseenter = () => {
     mouseOnCanvas = true;
@@ -39,32 +63,6 @@ canvas.onmousemove = (e) => {
     mouseY = e.clientY - rect.top;
 }
 
-//AI
-fileInput.addEventListener("change", (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = (e) => {
-        preview.src = e.target.result;
-    };
-
-    reader.readAsDataURL(file);
-
-
-    const img = new Image();
-    img.src = URL.createObjectURL(file);
-
-    img.onload = () => {
-        canvas.width = img.width;
-        canvas.height = img.height;
-
-        gc.drawImage(img, 0, 0);
-    };
-
-});
-
 function main() {
     //console.log(mouseDown + " " + mouseOnCanvas)
 
@@ -75,7 +73,7 @@ function main() {
         }
         drawing = true;
         gc.strokeStyle = "black"
-        gc.lineWidth = 9;
+        gc.lineWidth = 2;
         //console.log(mouseX + " " + mouseY)
         gc.beginPath();
         gc.moveTo(lastX, lastY);
@@ -86,8 +84,31 @@ function main() {
     } else {
         drawing = false;
     }
+
+    //fun stuff
+    drawingImageData = gc.getImageData(0, 0, w, h);
+    //console.log(drawingImageData)
+
+    for (var i = 0; i < 10; i++) {
+        //console.log(drawingImageData.data)
+        x = Math.floor(Math.random() * w)
+        y = Math.floor(Math.random() * h)
+        i = (x + y * w) * 4;
+        drawingImageData.data[i] = targetImageData.data[i];
+        drawingImageData.data[i + 1] = targetImageData.data[i + 1];
+        drawingImageData.data[i + 2] = targetImageData.data[i + 2];
+        drawingImageData.data[i + 3] = targetImageData.data[i + 3];
+        drawingImageData.data[i + 4] = targetImageData.data[i + 4];
+        drawingImageData.data[i + 5] = targetImageData.data[i + 5];
+        drawingImageData.data[i + 6] = targetImageData.data[i + 6];
+        drawingImageData.data[i + 7] = targetImageData.data[i + 7];
+        //console.log(x + " " + y + " " + drawingImageData.data[x][y] + " " + targetImageData.data[x][y])
+    }
+
+    gc.putImageData(drawingImageData, 0, 0)
+
     requestAnimationFrame(main);
 }
 
 
-main();
+
