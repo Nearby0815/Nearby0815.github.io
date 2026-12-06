@@ -5,7 +5,11 @@ preview.id = "preview"
 const gc = canvas.getContext("2d");
 var targetImageData, drawingImageData;
 var w, h;
+var rating = 0;
 
+const imgWidth = 100;
+var rep = 500;
+const lineWidth = 4;
 
 var mouseOnCanvas = false;
 var mouseDown = false;
@@ -15,14 +19,16 @@ var lastX = NaN;
 var lastY = NaN;
 var drawing = false;
 
-const img = new Image();
-img.src = "Trump.jpg"
+
+
+var img = new Image();
+img.src = "BadApple.jpg"
 img.onload = () => {
 
     const ctx = preview.getContext("2d");
 
-    preview.width = 100;
-    preview.height = 100 * img.height / img.width;
+    preview.width = imgWidth;
+    preview.height = imgWidth * img.height / img.width;
 
     ctx.drawImage(img, 0, 0, preview.width, preview.height);
 
@@ -32,12 +38,37 @@ img.onload = () => {
 
     w = preview.width;
     h = preview.height;
+    rep = 10_000_000 / w / h;
+    console.log("rep set to "+rep)
 
     targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
+    toGrayScale(targetImageData);
+    ctx.putImageData(targetImageData, 0, 0)
 
+    gc.beginPath();
+    gc.rect(0, 0, w, h);
+    gc.fillStyle = "white";
+    gc.closePath();
+    gc.fill();
+
+    gc.globalCompositeOperation = "multiply";
 
     main();
 };
+
+fileInput.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+        img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
 
 
 
@@ -63,6 +94,38 @@ canvas.onmousemove = (e) => {
     mouseY = e.clientY - rect.top;
 }
 
+function rate(im) {
+    var img = im.data;
+    var score = 0;
+
+    for (var i = 0; i < w * h; i++) {
+        p = i * 4;
+
+        dif = img[p] - targetImageData.data[p];
+        score += Math.abs(dif);
+
+    }
+
+    return 1 / score;
+}
+
+function toGrayScale(img) {
+    d = img.data;
+
+    for (var i = 0; i < w * h; i++) {
+        p = i * 4;
+
+        gray = Math.round((d[p] + d[p + 1] + d[p + 2] )/ 3);
+        d[p] = gray;
+        d[p + 1] = gray;
+        d[p + 2] = gray;
+
+    }
+
+    img.data = d;
+    return d;
+}
+
 function main() {
     //console.log(mouseDown + " " + mouseOnCanvas)
 
@@ -72,8 +135,8 @@ function main() {
             lastY = mouseY;
         }
         drawing = true;
-        gc.strokeStyle = "black"
-        gc.lineWidth = 2;
+        gc.strokeStyle = "rgb(162, 162, 163)"
+        gc.lineWidth = lineWidth;
         //console.log(mouseX + " " + mouseY)
         gc.beginPath();
         gc.moveTo(lastX, lastY);
@@ -87,10 +150,45 @@ function main() {
 
     //fun stuff
     drawingImageData = gc.getImageData(0, 0, w, h);
+    rating = rate(drawingImageData);
     //console.log(drawingImageData)
 
-    for (var i = 0; i < 10; i++) {
-        //console.log(drawingImageData.data)
+    for (var n = 0; n < rep; n++) {
+
+        x = Math.floor(Math.random() * w);
+        y = Math.floor(Math.random() * h);
+
+        i1 = (x + y * w) * 4;
+
+        x = Math.floor(Math.random() * w);
+        y = Math.floor(Math.random() * h);
+
+        i2 = (x + y * w) * 4;
+
+        const temp = drawingImageData.data[i1];
+        drawingImageData.data[i1] = drawingImageData.data[i2];
+        drawingImageData.data[i1 + 1] = drawingImageData.data[i2];
+        drawingImageData.data[i1 + 2] = drawingImageData.data[i2];
+        drawingImageData.data[i2] = temp;
+        drawingImageData.data[i2 + 1] = temp;
+        drawingImageData.data[i2 + 2] = temp;
+
+        var after = rate(drawingImageData);
+        if (after > rating) {
+            rating = after;
+
+        } else {
+            const temp = drawingImageData.data[i1];
+            drawingImageData.data[i1] = drawingImageData.data[i2];
+            drawingImageData.data[i1 + 1] = drawingImageData.data[i2];
+            drawingImageData.data[i1 + 2] = drawingImageData.data[i2];
+            drawingImageData.data[i2] = temp;
+            drawingImageData.data[i2 + 1] = temp;
+            drawingImageData.data[i2 + 2] = temp;
+
+        }
+
+        /*//console.log(drawingImageData.data)
         x = Math.floor(Math.random() * w)
         y = Math.floor(Math.random() * h)
         i = (x + y * w) * 4;
@@ -101,10 +199,9 @@ function main() {
         drawingImageData.data[i + 4] = targetImageData.data[i + 4];
         drawingImageData.data[i + 5] = targetImageData.data[i + 5];
         drawingImageData.data[i + 6] = targetImageData.data[i + 6];
-        drawingImageData.data[i + 7] = targetImageData.data[i + 7];
+        drawingImageData.data[i + 7] = targetImageData.data[i + 7];*/
         //console.log(x + " " + y + " " + drawingImageData.data[x][y] + " " + targetImageData.data[x][y])
     }
-
     gc.putImageData(drawingImageData, 0, 0)
 
     requestAnimationFrame(main);
