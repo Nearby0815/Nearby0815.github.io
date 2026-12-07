@@ -36,7 +36,7 @@ nxtBtn.onclick = () => {
     img.src = defaultImages[imgInd];
 }
 
-window.confirm("Draw something")
+//window.alert("Draw something")
 
 
 picker.addEventListener("input", () => {
