@@ -43,11 +43,11 @@ img.onload = () => {
 
     w = preview.width;
     h = preview.height;
-    rep = 10_000_000 / w / h;
+    rep = 1_000_000 / w / h;
     console.log("rep set to " + rep)
 
     targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
-    toGrayScale(targetImageData);
+    //toGrayScale(targetImageData);
     ctx.putImageData(targetImageData, 0, 0)
 
     gc.beginPath();
@@ -56,7 +56,7 @@ img.onload = () => {
     gc.closePath();
     gc.fill();
 
-    gc.globalCompositeOperation = "multiply";
+    //gc.globalCompositeOperation = "multiply";
 
     main();
 };
@@ -75,32 +75,35 @@ fileInput.addEventListener("change", (event) => {
 });
 
 
-
-
-canvas.onmouseenter = () => {
+canvas.addEventListener("pointerenter", () => {
     mouseOnCanvas = true;
-};
+});
 
-canvas.onmouseleave = () => {
+canvas.addEventListener("pointerleave", () => {
     mouseOnCanvas = false;
-};
-
-canvas.onmousedown = () => {
-    mouseDown = true;
-};
-
-canvas.onmouseup = () => {
     mouseDown = false;
-};
+});
 
-canvas.onmousemove = (e) => {
+canvas.addEventListener("pointerdown", (e) => {
+    mouseDown = true;
+    updatePointerPos(e);
+});
+
+canvas.addEventListener("pointerup", () => {
+    mouseDown = false;
+});
+
+canvas.addEventListener("pointermove", (e) => {
+    updatePointerPos(e);
+});
+
+function updatePointerPos(e) {
     const rect = canvas.getBoundingClientRect();
     mouseX = e.clientX - rect.left;
     mouseY = e.clientY - rect.top;
 }
 
-function rate(im) {
-    var img = im.data;
+function rate(img) {
     var score = 0;
 
     for (var i = 0; i < w * h; i++) {
@@ -131,21 +134,20 @@ function toGrayScale(img) {
     return d;
 }
 
-function change(i1, i2) { //switch can't be used as a function name :(
+function change(imgData, i1, i2) { //switch can't be used as a function name :(
     let t;
-    //console.log(i1,i2)
-    t = drawingImageData.data[i1];
-    drawingImageData.data[i1] = drawingImageData.data[i2];
-    drawingImageData.data[i2] = t;
+    t = imgData[i1];
+    imgData[i1] = imgData[i2];
+    imgData[i2] = t;
 
-    t = drawingImageData.data[i1 + 1];
-    drawingImageData.data[i1 + 1] = drawingImageData.data[i2 + 1];
-    drawingImageData.data[i2 + 1] = t;
+    t = imgData[i1 + 1];
+    imgData[i1 + 1] = imgData[i2 + 1];
+    imgData[i2 + 1] = t;
 
-    t = drawingImageData.data[i1 + 2];
-    drawingImageData.data[i1 + 2] = drawingImageData.data[i2 + 2];
-    drawingImageData.data[i2 + 2] = t;
-    
+    t = imgData[i1 + 2];
+    imgData[i1 + 2] = imgData[i2 + 2];
+    imgData[i2 + 2] = t;
+
 
 }
 
@@ -173,7 +175,7 @@ function main() {
 
     //fun stuff
     drawingImageData = gc.getImageData(0, 0, w, h);
-    rating = rate(drawingImageData);
+    rating = rate(drawingImageData.data);
     //console.log(drawingImageData)
 
     for (var n = 0; n < rep; n++) {
@@ -188,15 +190,23 @@ function main() {
 
         i2 = (x + y * w) * 4;
 
-        change(i1, i2)
+        const copy = new Uint8ClampedArray(drawingImageData.data);
+        //change(drawingImageData.data, i1, i2)
+        change(copy, i1, i2)
 
-        var after = rate(drawingImageData);
+
+        //var after = rate(drawingImageData.data);
+        var after = rate(copy);
         if (after > rating) {
+            //console.log(after-rating)
             rating = after;
-
+            drawingImageData.data.set(copy);
+            //console.log(copy[i1],drawingImageData.data[i1])
+            //console.log("y")
         } else {
-            change(i1,i2)
-
+            
+            //change(drawingImageData.data, i1, i2)
+            //console.log("n")
         }
 
         /*//console.log(drawingImageData.data)
