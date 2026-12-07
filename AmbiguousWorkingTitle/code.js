@@ -9,7 +9,7 @@ const picker = document.getElementById("colorPicker");
 var w, h;
 var rating = 0;
 
-const imgWidth = 100;
+const imgWidth = 200;
 var rep = 500;
 const lineWidth = 4;
 
@@ -46,10 +46,10 @@ img.onload = () => {
     h = preview.height;
     rep = 1_000_000 / w / h;
     console.log("rep set to " + rep)
-    let scale = Math.min(window.innerWidth / w, window.innerWidth/ h);
-    document.body.style.transform = "scale("+scale+")";
+    let scale = Math.min(window.innerWidth / w, window.innerWidth / h);
+    document.body.style.transform = "scale(" + scale + ")";
     document.body.style.transformOrigin = "top left";
-    document.documentElement.style.setProperty("--ui-scale", 1/scale);
+    document.documentElement.style.setProperty("--ui-scale", 1 / scale);
     console.log(body.style.transform, scale)
 
     targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
@@ -116,7 +116,7 @@ function rate(img) {
     for (var i = 0; i < w * h; i++) {
         p = i * 4;
 
-        dif = (img[p] + img[p + 1] + img[p + 2]) - targetImageData.data[p] * 3;
+        dif = (img[p] + img[p + 1] + img[p + 2]) - (targetImageData.data[p] + targetImageData.data[p + 1] + targetImageData.data[p + 2]);
         score += Math.abs(dif);
 
     }

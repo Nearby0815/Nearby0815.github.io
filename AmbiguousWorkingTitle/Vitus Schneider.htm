@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html style="--ui-scale: 0.020833333333333332;"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Vitus Schneider</title>
+    <link rel="stylesheet" href="Vitus%20Schneider_files/style_gn89.css" type="text/css" media="screen">
+    <script defer="defer" src="Vitus%20Schneider_files/code_gn89.js"></script>
+</head>
+
+<body class="flex-cont-vert" id="body" style="transform: scale(48); transform-origin: left top 0px;" data-new-gr-c-s-check-loaded="8.937.0" data-gr-ext-installed="">
+    choose color<input type="color" id="colorPicker" value="#000000">
+    <div>
+        <canvas id="drawing" height="112" width="200"></canvas>
+    </div>
+
+    <div>
+        <canvas id="preview" width="200" height="112"></canvas>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*">
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+<footer>
+    <p>Vitus Schneider - 2026</p>
+</footer>
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>

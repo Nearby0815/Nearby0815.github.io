@@ -1,0 +1,25 @@
+
+canvas{
+    width: 90%;
+    height: 80%;
+    margin-top: 2%;
+    margin-left: 5%;
+    border:  3px ridge;
+    border-color: black;
+    border-radius: 30px;
+}
+
+body{
+    text-align: center;
+    background-color: rgb(206, 240, 230);
+    size: 10em;
+}
+
+input {
+    margin: 1%;
+    
+}
+
+footer{
+    text-align: center;
+}
