@@ -2,6 +2,7 @@ const fileInput = document.getElementById("fileInput");
 const canvas = document.getElementById("drawing");
 const body = document.getElementById("body");
 const gc = canvas.getContext("2d");
+const nxtBtn = document.getElementById("nxt")
 var targetImageData, drawingImageData;
 const picker = document.getElementById("colorPicker");
 var w, h;
@@ -22,6 +23,19 @@ var color = "black"
 
 var bgColor = 0;
 
+let defaultImages = [
+    "Vitus1.jpg",
+    "ElineVitus.jpeg",
+    "Vitus2.jpg"
+]
+
+var imgInd = 0;
+
+nxtBtn.onclick = () => {
+    imgInd = (imgInd+1)%defaultImages.length
+    img.src = defaultImages[imgInd];
+}
+
 window.confirm("Draw something")
 
 
@@ -30,7 +44,7 @@ picker.addEventListener("input", () => {
 });
 
 var img = new Image();
-img.src = "Vitus1.jpg"
+img.src = defaultImages[imgInd];
 img.onload = () => {
 
 
@@ -227,9 +241,8 @@ function main() {
         //console.log(x + " " + y + " " + drawingImageData.data[x][y] + " " + targetImageData.data[x][y])
     }
     gc.putImageData(drawingImageData, 0, 0)
-    bgColor = (bgColor+0.1)%360;
-    document.body.style.backgroundColor = "hsl("+Math.round(bgColor)+", 60%, 80%)"
-    console.log(document.body.backgroundColor)
+    bgColor = (bgColor + 0.1) % 360;
+    document.body.style.backgroundColor = "hsl(" + Math.round(bgColor) + ", 60%, 80%)"
 
     requestAnimationFrame(main);
 }
