@@ -1,6 +1,7 @@
 const fileInput = document.getElementById("fileInput");
 const canvas = document.getElementById("drawing");
 const preview = document.getElementById("preview");
+const body = document.getElementById("body");
 preview.id = "preview"
 const gc = canvas.getContext("2d");
 var targetImageData, drawingImageData;
@@ -45,6 +46,11 @@ img.onload = () => {
     h = preview.height;
     rep = 1_000_000 / w / h;
     console.log("rep set to " + rep)
+    let scale = Math.min(window.innerWidth / w, window.innerWidth/ h);
+    document.body.style.transform = "scale("+scale+")";
+    document.body.style.transformOrigin = "top left";
+    document.documentElement.style.setProperty("--ui-scale", 1/scale);
+    console.log(body.style.transform, scale)
 
     targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
     //toGrayScale(targetImageData);
@@ -99,8 +105,9 @@ canvas.addEventListener("pointermove", (e) => {
 
 function updatePointerPos(e) {
     const rect = canvas.getBoundingClientRect();
-    mouseX = e.clientX - rect.left;
-    mouseY = e.clientY - rect.top;
+
+    mouseX = (e.clientX - rect.left) * canvas.width / rect.width;
+    mouseY = (e.clientY - rect.top) * canvas.height / rect.height;
 }
 
 function rate(img) {
@@ -204,7 +211,7 @@ function main() {
             //console.log(copy[i1],drawingImageData.data[i1])
             //console.log("y")
         } else {
-            
+
             //change(drawingImageData.data, i1, i2)
             //console.log("n")
         }

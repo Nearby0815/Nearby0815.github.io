@@ -1,3 +1,37 @@
-canvas {
-    background-color: aliceblue;
+:root {
+    --ui-scale: 1;
+}
+
+body {
+    font-size: calc(16px * var(--ui-scale));
+}
+
+input,
+button,
+select,
+textarea {
+    font-size: calc(16px * var(--ui-scale));
+    padding: calc(8px * var(--ui-scale));
+}
+
+label,
+p,
+span,
+div {
+    font-size: calc(1em * var(--ui-scale));
+}
+
+h1 {
+    font-size: calc(2rem * var(--ui-scale));
+}
+
+h2 {
+    font-size: calc(1.5rem * var(--ui-scale));
+}
+
+input[type="color"] {
+    width: calc(50px * var(--ui-scale));
+    height: calc(30px * var(--ui-scale));
+    padding: 0;
+    border: none;
 }
