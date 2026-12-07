@@ -4,6 +4,7 @@ const preview = document.getElementById("preview");
 preview.id = "preview"
 const gc = canvas.getContext("2d");
 var targetImageData, drawingImageData;
+const picker = document.getElementById("colorPicker");
 var w, h;
 var rating = 0;
 
@@ -18,8 +19,12 @@ var mouseY = NaN;
 var lastX = NaN;
 var lastY = NaN;
 var drawing = false;
+var color = "black"
 
 
+picker.addEventListener("input", () => {
+    color = picker.value;
+});
 
 var img = new Image();
 img.src = "BadApple.jpg"
@@ -39,7 +44,7 @@ img.onload = () => {
     w = preview.width;
     h = preview.height;
     rep = 10_000_000 / w / h;
-    console.log("rep set to "+rep)
+    console.log("rep set to " + rep)
 
     targetImageData = ctx.getImageData(0, 0, preview.width, preview.height);
     toGrayScale(targetImageData);
@@ -101,7 +106,7 @@ function rate(im) {
     for (var i = 0; i < w * h; i++) {
         p = i * 4;
 
-        dif = img[p] - targetImageData.data[p];
+        dif = (img[p] + img[p + 1] + img[p + 2]) - targetImageData.data[p] * 3;
         score += Math.abs(dif);
 
     }
@@ -115,7 +120,7 @@ function toGrayScale(img) {
     for (var i = 0; i < w * h; i++) {
         p = i * 4;
 
-        gray = Math.round((d[p] + d[p + 1] + d[p + 2] )/ 3);
+        gray = Math.round((d[p] + d[p + 1] + d[p + 2]) / 3);
         d[p] = gray;
         d[p + 1] = gray;
         d[p + 2] = gray;
@@ -124,6 +129,24 @@ function toGrayScale(img) {
 
     img.data = d;
     return d;
+}
+
+function change(i1, i2) { //switch can't be used as a function name :(
+    let t;
+    //console.log(i1,i2)
+    t = drawingImageData.data[i1];
+    drawingImageData.data[i1] = drawingImageData.data[i2];
+    drawingImageData.data[i2] = t;
+
+    t = drawingImageData.data[i1 + 1];
+    drawingImageData.data[i1 + 1] = drawingImageData.data[i2 + 1];
+    drawingImageData.data[i2 + 1] = t;
+
+    t = drawingImageData.data[i1 + 2];
+    drawingImageData.data[i1 + 2] = drawingImageData.data[i2 + 2];
+    drawingImageData.data[i2 + 2] = t;
+    
+
 }
 
 function main() {
@@ -135,7 +158,7 @@ function main() {
             lastY = mouseY;
         }
         drawing = true;
-        gc.strokeStyle = "rgb(162, 162, 163)"
+        gc.strokeStyle = color;
         gc.lineWidth = lineWidth;
         //console.log(mouseX + " " + mouseY)
         gc.beginPath();
@@ -165,26 +188,14 @@ function main() {
 
         i2 = (x + y * w) * 4;
 
-        const temp = drawingImageData.data[i1];
-        drawingImageData.data[i1] = drawingImageData.data[i2];
-        drawingImageData.data[i1 + 1] = drawingImageData.data[i2];
-        drawingImageData.data[i1 + 2] = drawingImageData.data[i2];
-        drawingImageData.data[i2] = temp;
-        drawingImageData.data[i2 + 1] = temp;
-        drawingImageData.data[i2 + 2] = temp;
+        change(i1, i2)
 
         var after = rate(drawingImageData);
         if (after > rating) {
             rating = after;
 
         } else {
-            const temp = drawingImageData.data[i1];
-            drawingImageData.data[i1] = drawingImageData.data[i2];
-            drawingImageData.data[i1 + 1] = drawingImageData.data[i2];
-            drawingImageData.data[i1 + 2] = drawingImageData.data[i2];
-            drawingImageData.data[i2] = temp;
-            drawingImageData.data[i2 + 1] = temp;
-            drawingImageData.data[i2 + 2] = temp;
+            change(i1,i2)
 
         }
 
