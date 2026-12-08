@@ -17,10 +17,7 @@ body {
 
 html,
 body {
-    margin: 0px;
-    overflow: hidden;
-    height: 100%;
-    overscroll-behavior: none;
+    touch-action: none;
 }
 
 input {
@@ -55,7 +52,7 @@ button {
 }
 
 button:hover {
-    background-color: rgb(158, 194, 206);
+    background-color: rgb(145, 193, 209);
 }
 
 header {
@@ -81,7 +78,7 @@ header {
     align-items: center;
 }
 
-input[type="color" i] {
+input[type="color"] {
     border-radius: 5%;
     inline-size: 3vmin;
     block-size: 3vmin;
@@ -90,10 +87,20 @@ input[type="color" i] {
     border-color: rgb(153, 153, 153);
 }
 
-input[type="number"]{
+input[type="color"]:hover{
+    inline-size: 3.5vmin;
+    block-size: 3.5vmin;
+}
+
+input[type="number"] {
     background-color: rgb(117, 177, 197);
     border: 1px inset black;
     width: 20%;
+}
+
+input[type="number"]:hover {
+    background-color: rgb(97, 154, 173);
+
 }
 
 input[type="file" i] {
