@@ -114,4 +114,14 @@ input[type="file" i] {
     border: 1px solid black;
     border-radius: 5%;
     align-content: center;
+    
+}
+
+.inp:hover{
+    border: 2px inset black;
+
+}
+
+.left {
+    margin-left: 10%;
 }
