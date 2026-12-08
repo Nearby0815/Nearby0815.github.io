@@ -40,7 +40,7 @@ nxtBtn.onclick = () => {
 
 wBtn.addEventListener("change", () => {
     let v = wBtn.value;
-    v = Math.max(1,Math.min(10,v));
+    v = Math.max(1, Math.min(10, v));
     lineWidth = v;
     wBtn.value = v;
 })
@@ -57,9 +57,12 @@ img.src = defaultImages[imgInd];
 img.onload = () => {
 
 
-
     canvas.width = imgWidth;
     canvas.height = imgWidth * img.height / img.width;
+
+    if (canvas.getAttribute("height") > window.innerHeight*0.95){
+        console.log("tt")
+    }
 
     gc.drawImage(img, 0, 0, canvas.width, canvas.height);
     targetImageData = gc.getImageData(0, 0, canvas.width, canvas.height);
@@ -229,7 +232,7 @@ function main() {
             drawingImageData.data.set(copy);
 
         }
-    
+
     }
     gc.putImageData(drawingImageData, 0, 0)
     bgColor = (bgColor + 0.1) % 360;
