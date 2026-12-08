@@ -11,7 +11,7 @@ var rating = 0;
 
 const imgWidth = 100;
 var rep = 500;
-let lineWidth = 3;
+let lineWidth = wBtn.value;
 
 var mouseOnCanvas = false;
 var mouseDown = false;
@@ -20,12 +20,12 @@ var mouseY = NaN;
 var lastX = NaN;
 var lastY = NaN;
 var drawing = false;
-var color = "black"
+var color = picker.value;
 
 var bgColor = 0;
 
 let defaultImages = [
-    "intertwined-heart-shapes-handdrawn-style-260nw-2784734211.jpg",
+    "Heart.jpg",
     "Vitus1.jpg",
     "ElineVitus.jpeg",
     "Vitus2.jpg"
@@ -40,7 +40,7 @@ nxtBtn.onclick = () => {
 
 wBtn.addEventListener("change", () => {
     let v = wBtn.value;
-    v = Math.max(0,Math.min(10,v));
+    v = Math.max(1,Math.min(10,v));
     lineWidth = v;
     wBtn.value = v;
 })
@@ -227,31 +227,13 @@ function main() {
             //console.log(after-rating)
             rating = after;
             drawingImageData.data.set(copy);
-            //console.log(copy[i1],drawingImageData.data[i1])
-            //console.log("y")
-        } else {
 
-            //change(drawingImageData.data, i1, i2)
-            //console.log("n")
         }
-
-        /*//console.log(drawingImageData.data)
-        x = Math.floor(Math.random() * w)
-        y = Math.floor(Math.random() * h)
-        i = (x + y * w) * 4;
-        drawingImageData.data[i] = targetImageData.data[i];
-        drawingImageData.data[i + 1] = targetImageData.data[i + 1];
-        drawingImageData.data[i + 2] = targetImageData.data[i + 2];
-        drawingImageData.data[i + 3] = targetImageData.data[i + 3];
-        drawingImageData.data[i + 4] = targetImageData.data[i + 4];
-        drawingImageData.data[i + 5] = targetImageData.data[i + 5];
-        drawingImageData.data[i + 6] = targetImageData.data[i + 6];
-        drawingImageData.data[i + 7] = targetImageData.data[i + 7];*/
-        //console.log(x + " " + y + " " + drawingImageData.data[x][y] + " " + targetImageData.data[x][y])
+    
     }
     gc.putImageData(drawingImageData, 0, 0)
     bgColor = (bgColor + 0.1) % 360;
-    document.body.style.backgroundColor = "hsl(" + Math.round(bgColor) + ", 60%, 80%)"
+    //document.body.style.backgroundColor = "hsl(" + Math.round(bgColor) + ", 60%, 80%)"
 
     requestAnimationFrame(main);
 }

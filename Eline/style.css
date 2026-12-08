@@ -3,7 +3,7 @@ canvas {
     height: 80%;
     margin-top: 5%;
     left: 5%;
-    border: 3px ridge;
+    border: 15px ridge;
     border-color: black;
     border-bottom-left-radius: 5%;
     border-bottom-right-radius: 5%;
@@ -11,7 +11,7 @@ canvas {
 
 body {
     text-align: center;
-    background-color: rgb(206, 240, 230);
+    background-color: lightblue;
     font-size: 2.5vmin;
 }
 
@@ -60,8 +60,8 @@ button:hover {
 header {
     position: fixed;
     top: 0;
-    left: 2.5%;
-    width: 95%;
+    left: 0;
+    width: 100%;
     height: 5%;
 
     background: #f8fcff;
@@ -69,8 +69,10 @@ header {
     z-index: 1000;
     border: 3px ridge black;
     border-top: none;
-    border-bottom-left-radius: 5%;
-    border-bottom-right-radius: 5%;
+    border-left: none;
+    border-right: none;
+    border-bottom-left-radius: 0%;
+    border-bottom-right-radius: 0%;
 }
 
 
