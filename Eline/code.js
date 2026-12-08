@@ -24,6 +24,7 @@ var color = "black"
 var bgColor = 0;
 
 let defaultImages = [
+    "intertwined-heart-shapes-handdrawn-style-260nw-2784734211.jpg",
     "Vitus1.jpg",
     "ElineVitus.jpeg",
     "Vitus2.jpg"
