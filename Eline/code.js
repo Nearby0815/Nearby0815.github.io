@@ -3,6 +3,7 @@ const canvas = document.getElementById("drawing");
 const body = document.getElementById("body");
 const gc = canvas.getContext("2d");
 const nxtBtn = document.getElementById("nxt")
+const wBtn = document.getElementById("widthInp")
 var targetImageData, drawingImageData;
 const picker = document.getElementById("colorPicker");
 var w, h;
@@ -10,7 +11,7 @@ var rating = 0;
 
 const imgWidth = 100;
 var rep = 500;
-const lineWidth = 3;
+let lineWidth = 3;
 
 var mouseOnCanvas = false;
 var mouseDown = false;
@@ -33,9 +34,16 @@ let defaultImages = [
 var imgInd = 0;
 
 nxtBtn.onclick = () => {
-    imgInd = (imgInd+1)%defaultImages.length
+    imgInd = (imgInd + 1) % defaultImages.length
     img.src = defaultImages[imgInd];
 }
+
+wBtn.addEventListener("change", () => {
+    let v = wBtn.value;
+    v = Math.max(0,Math.min(10,v));
+    lineWidth = v;
+    wBtn.value = v;
+})
 
 //window.alert("Draw something")
 

@@ -1,22 +1,23 @@
-
-canvas{
+canvas {
     width: 90%;
     height: 80%;
-    margin-top: 2%;
-    margin-left: 5%;
-    border:  3px ridge;
+    margin-top: 5%;
+    left: 5%;
+    border: 3px ridge;
     border-color: black;
-    border-radius: 30px;
+    border-bottom-left-radius: 5%;
+    border-bottom-right-radius: 5%;
 }
 
-body{
+body {
     text-align: center;
     background-color: rgb(206, 240, 230);
-    size: 10em;
+    font-size: 2.5vmin;
 }
 
-html, body {
-    margin: 0;
+html,
+body {
+    margin: 0px;
     overflow: hidden;
     height: 100%;
     overscroll-behavior: none;
@@ -24,18 +25,84 @@ html, body {
 
 input {
     margin: 1%;
-    
+
 }
 
-footer{
+footer {
     text-align: center;
 }
 
 .ctrl {
+    height: 90%;
     width: 90%;
-    margin-left: 5%;
-    border: 2px solid;
-    border-radius: 10px;
-    background-color: rgb(238, 238, 238);
+    display: flex;
+    justify-content: center;
+    gap: 1%;
+
 }
 
+button,
+input {
+    border: none;
+    font-size: 2vmin;
+    background: lightblue;
+}
+
+button {
+    height: 100%;
+
+
+}
+
+button:hover {
+    background-color: rgb(158, 194, 206);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 2.5%;
+    width: 95%;
+    height: 5%;
+
+    background: #f8fcff;
+    color: rgb(88, 87, 87);
+    z-index: 1000;
+    border: 3px ridge black;
+    border-top: none;
+    border-bottom-left-radius: 5%;
+    border-bottom-right-radius: 5%;
+}
+
+
+.middle {
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+    align-items: center;
+}
+
+input[type="color" i] {
+    border-radius: 5%;
+    inline-size: 3vmin;
+    block-size: 3vmin;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(153, 153, 153);
+}
+
+input[type="number"]{
+    background-color: rgb(117, 177, 197);
+    border: 1px inset black;
+    width: 20%;
+}
+
+input[type="file" i] {
+    width: 90%;
+}
+
+.inp {
+    background-color: lightblue;
+    border: 1px solid black;
+    border-radius: 5%;
+    align-content: center;
+}
