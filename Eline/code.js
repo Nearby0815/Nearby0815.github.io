@@ -29,11 +29,11 @@ let defaultImages = [
     "Rose.png",
     "ElineVitus.jpeg",
     "Vitus2.jpg",
-    "ElineVitus3.jpeg",
+    "ElineVitus1.jpeg",
     "Vitus1.jpg",
-    "ElineVitus2.jpeg",
+    "ElineVitus3.jpeg",
     "Vitus3.jpg",
-    "ElineVitus.jpeg",
+    "ElineVitus2.jpeg",
     "Vitus4.jpg",
 ]
 
