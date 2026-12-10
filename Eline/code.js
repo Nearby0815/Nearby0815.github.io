@@ -26,8 +26,8 @@ var bgColor = 0;
 
 let defaultImages = [
     "Heart.jpg",
-    "Vitus1.jpg",
     "ElineVitus.jpeg",
+    "Vitus1.jpg",
     "Vitus2.jpg"
 ]
 
@@ -60,9 +60,7 @@ img.onload = () => {
     canvas.width = imgWidth;
     canvas.height = imgWidth * img.height / img.width;
 
-    if (canvas.getAttribute("height") > window.innerHeight*0.95){
-        console.log("tt")
-    }
+
 
     gc.drawImage(img, 0, 0, canvas.width, canvas.height);
     targetImageData = gc.getImageData(0, 0, canvas.width, canvas.height);
@@ -85,9 +83,24 @@ img.onload = () => {
     gc.fill();
 
     //gc.globalCompositeOperation = "multiply";
-
+    adjustCanvasSize();
     main();
 };
+
+function adjustCanvasSize() {
+    canvas.style.width = "90%";
+    canvas.style.height = "";
+    if (canvas.getBoundingClientRect().height > window.innerHeight * 0.95) {
+        let he = window.innerHeight * 0.8;  //hehe
+        let wi = he * w / h;
+
+        canvas.style.width = wi + "px";
+        canvas.style.height = he + "px";
+        console.log(canvas.getBoundingClientRect().height, window.innerHeight * 0.9)
+    }
+}
+
+window.addEventListener("resize", adjustCanvasSize);
 
 fileInput.addEventListener("change", (event) => {
     const file = event.target.files[0];
