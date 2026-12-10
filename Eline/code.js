@@ -26,9 +26,15 @@ var bgColor = 0;
 
 let defaultImages = [
     "Heart.jpg",
+    "Rose.png",
     "ElineVitus.jpeg",
+    "Vitus2.jpg",
+    "ElineVitus3.jpeg",
     "Vitus1.jpg",
-    "Vitus2.jpg"
+    "ElineVitus2.jpeg",
+    "Vitus3.jpg",
+    "ElineVitus.jpeg",
+    "Vitus4.jpg",
 ]
 
 var imgInd = 0;
