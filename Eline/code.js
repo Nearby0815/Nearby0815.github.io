@@ -30,6 +30,7 @@ let selectImg = dropMenu.textContent == "Select";
 
 var bgColor = 0;
 
+//♥︎
 let defaultImages = [
     "Heart.jpg",
     "Rose.png",
