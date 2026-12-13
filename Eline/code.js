@@ -55,7 +55,13 @@ clearBtn.onclick = () => {
     gc.fillRect(0, 0, w, h);
 }
 
+dropMenu.onclick = () => {
+    document.querySelector(".dropdown-content")
+        .classList.toggle("show");
+}
+
 btnDrop.onclick = () => {
+
     if (selectImg) {
         dropMenu.textContent = "Paste";
         btnDrop.textContent = "Select"

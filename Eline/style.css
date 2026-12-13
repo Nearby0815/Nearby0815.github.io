@@ -135,7 +135,7 @@ input[type="file" i] {
 .dropdown {
     position: relative;
     display: inline-block;
-    
+
 }
 
 /* Dropdown Content (Hidden by Default) */
@@ -170,8 +170,7 @@ input[type="file" i] {
     background-color: rgb(99, 148, 165);
 }
 
-/* Show the dropdown menu on hover */
-.dropdown:hover .dropdown-content {
+.dropdown-content.show {
     display: block;
 }
 
