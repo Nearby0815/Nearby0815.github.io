@@ -64,7 +64,6 @@ header {
     height: 5%;
 
     background: #f8fcff;
-    color: rgb(88, 87, 87);
     z-index: 1000;
     border: 3px ridge black;
     border-top: none;
@@ -90,7 +89,7 @@ input[type="color"] {
     border-color: rgb(153, 153, 153);
 }
 
-input[type="color"]:hover{
+input[type="color"]:hover {
     inline-size: 3.5vmin;
     block-size: 3.5vmin;
 }
@@ -115,10 +114,11 @@ input[type="file" i] {
     border: 1px solid black;
     border-radius: 5%;
     align-content: center;
-    
+     white-space: nowrap;
+
 }
 
-.inp:hover{
+.inp:hover {
     border: 2px inset black;
 
 }
@@ -126,3 +126,53 @@ input[type="file" i] {
 .left {
     margin-left: 10%;
 }
+
+/* from https://www.w3schools.com/howto/howto_css_dropdown.asp */
+/* Dropdown Button */
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    border-radius: 7%;
+    display: none;
+    position: absolute;
+    background-color: rgb(122, 184, 204);
+    min-width: 10px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    font-size: 1.5vmin
+}
+
+/* Links inside the dropdown */
+.dropdown-content button {
+    background-color: rgb(122, 184, 204);
+    width:100%;
+    border-radius: 7%;
+    font-size: 1.5vmin;
+    border: 0px;
+    color: black;
+    padding: 6px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content button:hover {
+    background-color: rgb(99, 148, 165);
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change the background color of the dropdown button when the dropdown content is shown */
+.dropdown:hover .dropbtn {
+    background-color: rgb(145, 193, 209);
+}
+

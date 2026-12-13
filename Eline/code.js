@@ -3,9 +3,14 @@ const canvas = document.getElementById("drawing");
 const body = document.getElementById("body");
 const gc = canvas.getContext("2d");
 const nxtBtn = document.getElementById("nxt")
+const clearBtn = document.getElementById("clear")
 const wBtn = document.getElementById("widthInp")
 var targetImageData, drawingImageData;
 const picker = document.getElementById("colorPicker");
+const dropMenu = document.getElementById("dropMenu");
+const btnDrop = document.getElementById("dropBtn");
+const tempCanvas = document.createElement("canvas");
+const tempGc = tempCanvas.getContext("2d");
 var w, h;
 var rating = 0;
 
@@ -21,6 +26,7 @@ var lastX = NaN;
 var lastY = NaN;
 var drawing = false;
 var color = picker.value;
+let selectImg = dropMenu.textContent == "Select";
 
 var bgColor = 0;
 
@@ -44,6 +50,22 @@ nxtBtn.onclick = () => {
     img.src = defaultImages[imgInd];
 }
 
+clearBtn.onclick = () => {
+    gc.fillStyle = color;
+    gc.fillRect(0, 0, w, h);
+}
+
+btnDrop.onclick = () => {
+    if (selectImg) {
+        dropMenu.textContent = "Paste";
+        btnDrop.textContent = "Select"
+    } else {
+        dropMenu.textContent = "Select";
+        btnDrop.textContent = "Paste"
+    }
+    selectImg = !selectImg;
+};
+
 wBtn.addEventListener("change", () => {
     let v = wBtn.value;
     v = Math.max(1, Math.min(10, v));
@@ -60,36 +82,58 @@ picker.addEventListener("input", () => {
 
 var img = new Image();
 img.src = defaultImages[imgInd];
-img.onload = () => {
+img.onload = async () => {
+    if (selectImg) {
 
 
-    canvas.width = imgWidth;
-    canvas.height = imgWidth * img.height / img.width;
+        canvas.width = imgWidth;
+        canvas.height = imgWidth * img.height / img.width;
+
+        tempCanvas.width = imgWidth;
+        tempCanvas.height = imgWidth * img.height / img.width;
+
+        gc.drawImage(img, 0, 0, canvas.width, canvas.height);
+        targetImageData = gc.getImageData(0, 0, canvas.width, canvas.height);
+
+        w = canvas.width;
+        h = canvas.height;
+        rep = 1_000_000 / w / h;
+        console.log("rep set to " + rep)
+
+        //toGrayScale(targetImageData);
+
+        gc.beginPath();
+        gc.rect(0, 0, w, h);
+        gc.fillStyle = "white";
+        gc.closePath();
+        gc.fill();
+
+        //gc.globalCompositeOperation = "multiply";
+        adjustCanvasSize();
+
+    } else {
+        canvas.width = imgWidth;
+        canvas.height = imgWidth * img.height / img.width;
+
+        w = canvas.width;
+        h = canvas.height;
+        rep = 1_000_000 / w / h;
+        console.log("rep set to " + rep)
 
 
 
-    gc.drawImage(img, 0, 0, canvas.width, canvas.height);
-    targetImageData = gc.getImageData(0, 0, canvas.width, canvas.height);
+        tempGc.drawImage(await createImageBitmap(targetImageData), 0, 0, w, h);
+        targetImageData = tempGc.getImageData(0, 0, canvas.width, canvas.height);
+        gc.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-    //canvas.width = preview.width;
-    //canvas.height = preview.height;
+        //canvas.width = preview.width;
+        //canvas.height = preview.height;
 
-    w = canvas.width;
-    h = canvas.height;
-    rep = 1_000_000 / w / h;
-    console.log("rep set to " + rep)
 
-    //toGrayScale(targetImageData);
-    gc.putImageData(targetImageData, 0, 0)
 
-    gc.beginPath();
-    gc.rect(0, 0, w, h);
-    gc.fillStyle = "white";
-    gc.closePath();
-    gc.fill();
-
-    //gc.globalCompositeOperation = "multiply";
-    adjustCanvasSize();
+        //gc.globalCompositeOperation = "multiply";
+        adjustCanvasSize(); F
+    }
     main();
 };
 

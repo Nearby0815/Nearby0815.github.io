@@ -4,32 +4,43 @@
 <head>
     <meta charset="utf-8" />
     <title>♥︎Eline</title>
-    <link rel="stylesheet" href="style.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="style.css"  type="text/css" media="screen" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script defer src="code.js"></script>
 </head>
 <header>
     <div class="ctrl">
-        <div class = "inp left">
-            <label for = "colorPicker" >choose Color</label>
+        <div class="inp left">
+            <label for="colorPicker">Choose Color</label>
+            <br>
             <input type="color" id="colorPicker" value="#c01111">
         </div>
-        <div class = "inp">
-            <label for = "widthInp" >Brush Width</label>
+        <div class="inp">
+            <label for="widthInp">Brush Width</label>
             <br>
             <input type="number" id="widthInp" value="3">
         </div>
         <div class="inp">
-            <button id="nxt">next Image</button>
+            <button id="clear">Fill Color</button>
         </div>
-        <div class = "inp">
+        <div class="inp">
+            <button id="nxt">Next Image</button>
+        </div>
+        <div class="inp">
             <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <div class="inp dropdown">
+            <button id="dropMenu" class="dropbtn">Select<i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <button id="dropBtn">Paste</a>
+            </div>
         </div>
     </div>
 </header>
 
 <body class="flex-cont-vert" id="body">
 
-    <div class ="frame">
+    <div class="frame">
         <canvas id="drawing" height="100"></canvas>
     </div>
 
