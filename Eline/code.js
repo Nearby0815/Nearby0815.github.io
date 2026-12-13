@@ -124,6 +124,7 @@ img.onload = async () => {
 
         tempGc.drawImage(await createImageBitmap(targetImageData), 0, 0, w, h);
         targetImageData = tempGc.getImageData(0, 0, canvas.width, canvas.height);
+        //targetImageData.data = toGrayScale(targetImageData);
         gc.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         //canvas.width = preview.width;
@@ -132,7 +133,7 @@ img.onload = async () => {
 
 
         //gc.globalCompositeOperation = "multiply";
-        adjustCanvasSize(); F
+        adjustCanvasSize();
     }
     main();
 };
