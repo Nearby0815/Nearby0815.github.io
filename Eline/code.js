@@ -71,6 +71,8 @@ btnDrop.onclick = () => {
         btnDrop.textContent = "Paste"
     }
     selectImg = !selectImg;
+    document.querySelector(".dropdown-content")
+        .classList.toggle("show");
 };
 
 wBtn.addEventListener("change", () => {

@@ -23,6 +23,7 @@ body {
 
 input {
     margin: 1%;
+    min-width: 45px;
 
 }
 
