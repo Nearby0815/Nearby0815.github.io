@@ -1,3 +1,4 @@
+const root = document.documentElement;
 const fileInput = document.getElementById("fileInput");
 const canvas = document.getElementById("drawing");
 const body = document.getElementById("body");
@@ -9,8 +10,12 @@ var targetImageData, drawingImageData;
 const picker = document.getElementById("colorPicker");
 const dropMenu = document.getElementById("dropMenu");
 const btnDrop = document.getElementById("dropBtn");
+const settingMenu = document.getElementById("settings");
 const tempCanvas = document.createElement("canvas");
 const tempGc = tempCanvas.getContext("2d");
+const baseColorInp = document.getElementById("cSet");
+const rainbowCheckmark = document.getElementById("rSet");
+const algoCheckmark = document.getElementById("aSet");
 var w, h;
 var rating = 0;
 
@@ -27,6 +32,8 @@ var lastY = NaN;
 var drawing = false;
 var color = picker.value;
 let selectImg = dropMenu.textContent == "Select";
+let rainbow = rSet.checked;
+let alRun = aSet.checked;
 
 var bgColor = 0;
 
@@ -61,6 +68,12 @@ dropMenu.onclick = () => {
         .classList.toggle("show");
 }
 
+settingMenu.onclick = () => {
+    document.querySelector(".settings-content")
+        .classList.toggle("show");
+}
+
+
 btnDrop.onclick = () => {
 
     if (selectImg) {
@@ -81,6 +94,10 @@ wBtn.addEventListener("change", () => {
     lineWidth = v;
     wBtn.value = v;
 })
+
+baseColorInp.addEventListener("change", () => {
+    setBaseColor(cSet.value);
+});
 
 //window.alert("Draw something")
 
@@ -200,11 +217,47 @@ canvas.addEventListener("pointermove", (e) => {
     updatePointerPos(e);
 });
 
+rSet.addEventListener("change", () => {
+    rainbow = !rainbow;
+    if (!rainbow) {
+        setBaseColor("#ADD8E6");
+    }
+})
+
+aSet.addEventListener("change", () => {
+    alRun = !alRun;
+})
+
 function updatePointerPos(e) {
     const rect = canvas.getBoundingClientRect();
 
     mouseX = (e.clientX - rect.left) * canvas.width / rect.width;
     mouseY = (e.clientY - rect.top) * canvas.height / rect.height;
+}
+
+function setBaseColor(hexColor) {
+    deciColor = parseInt(hexColor.slice(1), 16);
+
+    let r = deciColor >> 16;
+    let g = (deciColor >> 8) & 0xff;
+    let b = deciColor & 0xff;
+
+    root.style.setProperty("--baseColor", "rgb(" + r + "," + g + "," + b + ")");
+    root.style.setProperty("--hoverColor", "rgb(" + Math.round(r * 0.9) + "," + Math.round(g * 0.9) + "," + Math.round(b * 0.9) + ")");
+    root.style.setProperty("--secondaryBase", "rgb(" + Math.round(r * 0.95) + "," + Math.round(g * 0.95) + "," + Math.round(b * 0.95) + ")");
+    root.style.setProperty("--secondaryHover", "rgb(" + Math.round(r * 0.8) + "," + Math.round(g * 0.8) + "," + Math.round(b * 0.8) + ")");
+}
+
+//AI
+function hslToHex(h, s, l) {
+    const lightness = l / 100;
+    const a = (s / 100) * Math.min(lightness, 1 - lightness);
+    const channel = n => {
+        const k = (n + h / 30) % 12;
+        const c = lightness - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(c * 255).toString(16).padStart(2, "0");
+    };
+    return `#${channel(0)}${channel(8)}${channel(4)}`;
 }
 
 function rate(img) {
@@ -277,41 +330,46 @@ function main() {
         drawing = false;
     }
 
-    //fun stuff
-    drawingImageData = gc.getImageData(0, 0, w, h);
-    rating = rate(drawingImageData.data);
-    //console.log(drawingImageData)
+    if (alRun) {
+        //fun stuff
+        drawingImageData = gc.getImageData(0, 0, w, h);
+        rating = rate(drawingImageData.data);
+        //console.log(drawingImageData)
 
-    for (var n = 0; n < rep; n++) {
+        for (var n = 0; n < rep; n++) {
 
-        x = Math.floor(Math.random() * w);
-        y = Math.floor(Math.random() * h);
+            x = Math.floor(Math.random() * w);
+            y = Math.floor(Math.random() * h);
 
-        i1 = (x + y * w) * 4;
+            i1 = (x + y * w) * 4;
 
-        x = Math.floor(Math.random() * w);
-        y = Math.floor(Math.random() * h);
+            x = Math.floor(Math.random() * w);
+            y = Math.floor(Math.random() * h);
 
-        i2 = (x + y * w) * 4;
+            i2 = (x + y * w) * 4;
 
-        const copy = new Uint8ClampedArray(drawingImageData.data);
-        //change(drawingImageData.data, i1, i2)
-        change(copy, i1, i2)
+            const copy = new Uint8ClampedArray(drawingImageData.data);
+            //change(drawingImageData.data, i1, i2)
+            change(copy, i1, i2)
 
 
-        //var after = rate(drawingImageData.data);
-        var after = rate(copy);
-        if (after > rating) {
-            //console.log(after-rating)
-            rating = after;
-            drawingImageData.data.set(copy);
+            //var after = rate(drawingImageData.data);
+            var after = rate(copy);
+            if (after > rating) {
+                //console.log(after-rating)
+                rating = after;
+                drawingImageData.data.set(copy);
+
+            }
 
         }
-
+        gc.putImageData(drawingImageData, 0, 0)
     }
-    gc.putImageData(drawingImageData, 0, 0)
-    bgColor = (bgColor + 0.1) % 360;
-    //document.body.style.backgroundColor = "hsl(" + Math.round(bgColor) + ", 60%, 80%)"
+    bgColor = (bgColor + 0.3) % 360;
+    if (rainbow) {
+        //document.body.style.backgroundColor = "hsl(" + Math.round(bgColor) + ", 60%, 80%)";
+        setBaseColor(hslToHex(Math.round(bgColor), 60, 80));
+    }
 
     requestAnimationFrame(main);
 }

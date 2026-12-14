@@ -1,18 +1,10 @@
-canvas {
-    width: 90%;
-    height: 80%;
-    margin-top: 5%;
-    left: 5%;
-    border: 5px ridge;
-    border-color: black;
-    border-radius: 5%;
+:root {
+    --baseColor: rgb(173, 216, 230);
+    --hoverColor: rgb(145, 193, 209);
+    --secondaryBase: hsl(195, 36%, 68%);
+    --secondaryHover: rgb(122, 171, 187);
 }
 
-body {
-    text-align: center;
-    background-color: lightblue;
-    font-size: 2.5vmin;
-}
 
 html,
 body {
@@ -21,49 +13,12 @@ body {
     overscroll-behavior: none;
 }
 
-input {
-    margin: 1%;
-    min-width: 45px;
-
-}
-
-footer {
-    text-align: center;
-}
-
-.ctrl {
-    height: 90%;
-    width: 90%;
-    display: flex;
-    justify-content: center;
-    gap: 1%;
-
-}
-
-button,
-input {
-    border: none;
-    font-size: 2vmin;
-    background: lightblue;
-}
-
-button {
-    height: 100%;
-
-
-}
-
-button:hover {
-    background-color: rgb(145, 193, 209);
-}
-
 header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 5%;
-
     background: #f8fcff;
     z-index: 1000;
     border: 3px ridge black;
@@ -74,14 +29,36 @@ header {
     border-bottom-right-radius: 0%;
 }
 
+body {
+    text-align: center;
+    background-color: var(--baseColor);
+    font-size: 2.5vmin;
+}
 
-.middle {
-    border-left: 2px solid black;
-    border-right: 2px solid black;
-    align-items: center;
+footer {
+    text-align: center;
+}
+
+/*Canvas*/
+canvas {
+    width: 90%;
+    height: 80%;
+    margin-top: 5%;
+    left: 5%;
+    border: 5px ridge;
+    border-color: black;
+    border-radius: 5%;
+}
+
+/*Inputs*/
+input {
+    margin: 1%;
+    min-width: 45px;
+
 }
 
 input[type="color"] {
+    min-width: auto;
     border-radius: 5%;
     inline-size: 3vmin;
     block-size: 3vmin;
@@ -90,19 +67,31 @@ input[type="color"] {
     border-color: rgb(153, 153, 153);
 }
 
+.settings-content input[type="color"] {
+    min-width: auto;
+    inline-size: 2.5vmin;
+    block-size: 2.5vmin;
+    align-self: center;
+}
+
+.settings-content input[type="color"] :hover {
+    inline-size: 2.5vmin;
+    block-size: 2.5vmin;
+}
+
 input[type="color"]:hover {
     inline-size: 3.5vmin;
     block-size: 3.5vmin;
 }
 
 input[type="number"] {
-    background-color: rgb(117, 177, 197);
+    background-color: var(--secondaryBase);
     border: 1px inset black;
     width: 20%;
 }
 
 input[type="number"]:hover {
-    background-color: rgb(97, 154, 173);
+    background-color: var(--secondaryHover);
 
 }
 
@@ -110,8 +99,25 @@ input[type="file" i] {
     width: 90%;
 }
 
+/*Divs*/
+.ctrl {
+    height: 90%;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    gap: 1%;
+
+}
+
+.middle {
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+    align-items: center;
+}
+
+
 .inp {
-    background-color: lightblue;
+    background-color: var(--baseColor);
     border: 1px solid black;
     border-radius: 5%;
     align-content: center;
@@ -124,15 +130,29 @@ input[type="file" i] {
 
 }
 
+button,
+input {
+    border: none;
+    font-size: 2vmin;
+    background: var(--baseColor);
+}
+
 .left {
     margin-left: 10%;
 }
 
+/*Buttons*/
+button {
+    height: 100%;
+}
 
-/* from https://www.w3schools.com/howto/howto_css_dropdown.asp */
+button:hover {
+    background-color: var(--hoverColor);
+}
+
 /* Dropdown Button */
+/* from https://www.w3schools.com/howto/howto_css_dropdown.asp */
 
-/* The container <div> - needed to position the dropdown content */
 .dropdown {
     position: relative;
     display: inline-block;
@@ -144,17 +164,16 @@ input[type="file" i] {
     border-radius: 7%;
     display: none;
     position: absolute;
-    background-color: rgb(122, 184, 204);
+    background-color: var(--secondaryBase);
     min-width: 10px;
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
     z-index: 9999;
     font-size: 1.5vmin;
-    position: absolute;
 }
 
 /* Links inside the dropdown */
 .dropdown-content button {
-    background-color: rgb(122, 184, 204);
+    background-color: var(--secondaryBase);
     width: 100%;
     border-radius: 7%;
     font-size: 1.5vmin;
@@ -168,7 +187,7 @@ input[type="file" i] {
 
 /* Change color of dropdown links on hover */
 .dropdown-content button:hover {
-    background-color: rgb(99, 148, 165);
+    background-color: var(--secondaryHover);
 }
 
 .dropdown-content.show {
@@ -177,5 +196,28 @@ input[type="file" i] {
 
 /* Change the background color of the dropdown button when the dropdown content is shown */
 .dropdown:hover .dropbtn {
-    background-color: rgb(145, 193, 209);
+    background-color: var(--hoverColor);
+}
+
+
+.settings-content {
+    right: 0;
+    top: 103%;
+    text-align: left;
+    border-radius: 7%;
+    display: none;
+    position: absolute;
+    background-color: var(--secondaryBase);
+    min-width: 10px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    font-size: 1.5vmin;
+}
+
+.settings-content label {
+    margin: 7px;
+}
+
+.settings-content.show {
+    display: block;
 }

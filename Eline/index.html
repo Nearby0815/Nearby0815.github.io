@@ -30,11 +30,25 @@
             <input type="file" id="fileInput" accept="image/*" title="loads a custom Image">
         </div>
         <div class="inp dropdown">
-            <button id="dropMenu" class="dropbtn">Select<i class="fa fa-caret-down"></i></button>
+            <button id="dropMenu" class="dropbtn" title="Select or Paste Images on load">Select<i
+                    class="fa fa-caret-down"></i></button>
             <div class="dropdown-content">
                 <button id="dropBtn">Paste</button>
             </div>
         </div>
+        <div class="inp dropdown">
+            <button id="settings" class="dropbtn" title="advanced Settings">☰</button>
+            <div class="settings-content">
+                <div class="settingsFrame">
+                    <label>Base Color:</label> <input type="color" id="cSet">
+                    <br>
+                    <label>Rainbowmode</label> <input type="checkbox" id="rSet">
+                    <br>
+                    <label>Image Algorithm</label> <input type="checkbox" checked="true" id="aSet">
+                </div>
+            </div>
+        </div>
+    </div>
     </div>
 </header>
 
