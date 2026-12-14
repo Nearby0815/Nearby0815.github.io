@@ -121,6 +121,8 @@ img.onload = async () => {
     } else {
         canvas.width = imgWidth;
         canvas.height = imgWidth * img.height / img.width;
+        tempCanvas.width = imgWidth;
+        tempCanvas.height = imgWidth * img.height / img.width;
 
         w = canvas.width;
         h = canvas.height;
@@ -130,7 +132,7 @@ img.onload = async () => {
 
 
         tempGc.drawImage(await createImageBitmap(targetImageData), 0, 0, w, h);
-        targetImageData = tempGc.getImageData(0, 0, canvas.width, canvas.height);
+        targetImageData = tempGc.getImageData(0, 0, w, h);
         //targetImageData.data = toGrayScale(targetImageData);
         gc.drawImage(img, 0, 0, canvas.width, canvas.height);
 
