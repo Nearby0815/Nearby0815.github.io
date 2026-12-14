@@ -32,8 +32,8 @@ var lastY = NaN;
 var drawing = false;
 var color = picker.value;
 let selectImg = dropMenu.textContent == "Select";
-let rainbow = rSet.checked;
-let alRun = aSet.checked;
+let rainbow = rainbowCheckmark.checked;
+let alRun = algoCheckmark.checked;
 
 var bgColor = 0;
 
@@ -95,8 +95,8 @@ wBtn.addEventListener("change", () => {
     wBtn.value = v;
 })
 
-baseColorInp.addEventListener("change", () => {
-    setBaseColor(cSet.value);
+baseColorInp.addEventListener("input", () => {
+    setBaseColor(baseColorInp.value);
 });
 
 //window.alert("Draw something")
@@ -217,14 +217,14 @@ canvas.addEventListener("pointermove", (e) => {
     updatePointerPos(e);
 });
 
-rSet.addEventListener("change", () => {
+rainbowCheckmark.addEventListener("change", () => {
     rainbow = !rainbow;
     if (!rainbow) {
         setBaseColor("#ADD8E6");
     }
 })
 
-aSet.addEventListener("change", () => {
+algoCheckmark.addEventListener("change", () => {
     alRun = !alRun;
 })
 
